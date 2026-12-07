@@ -46,11 +46,16 @@ spec:
                 secretKeyRef:
                   name: app-secret
                   key: API_KEY
-          readinessProbe:
             tcpSocket:
-              port: http
-            periodSeconds: 5
-            failureThreshold: 3
+    port: http
+  periodSeconds: 5
+  failureThreshold: 3
+  readinessProbe:
+    httpGet:
+      path: /healthz
+      port: http
+    periodSeconds: 5
+    failureThreshold: 3
           livenessProbe:
             httpGet:
               path: /healthz
